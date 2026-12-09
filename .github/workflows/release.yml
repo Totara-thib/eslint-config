@@ -48,7 +48,7 @@ jobs:
 
       - name: Create Release or publish to NPM Registry
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v1.9.0
         with:
           publish: pnpm changes:release
           title: "ci(changesets): :package: version update for packages"
@@ -99,7 +99,7 @@ jobs:
 
       - name: Publish to Github Registry
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v1.9.0
         with:
           publish: pnpm changes:release:gh
           setupGitUser: false
