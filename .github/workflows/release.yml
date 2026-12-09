@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - release
+      - tmp-ci-run
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -28,6 +29,7 @@ jobs:
           persist-credentials: false
 
       - name: Configure git user
+        if: false
         uses: $/.github/actions/github-config
         with:
           gpg-key-base64: ${{ secrets.CI_GITHUB_GPG_KEY_BASE64 }}
@@ -47,6 +49,7 @@ jobs:
         run: npm install -g npm@latest
 
       - name: Create Release or publish to NPM Registry
+        if: false
         id: changesets
         uses: changesets/action@v1.9.0
         with:
@@ -78,6 +81,7 @@ jobs:
           persist-credentials: false
 
       - name: Configure git user
+        if: false
         uses: $/.github/actions/github-config
         with:
           gpg-key-base64: ${{ secrets.CI_GITHUB_GPG_KEY_BASE64 }}
@@ -93,11 +97,13 @@ jobs:
           scope: "@macpaw"
 
       - name: Authenticate with GitHub Packages
+        if: false
         run: |
           echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > ~/.npmrc
           echo "@macpaw:registry=https://npm.pkg.github.com/" >> ~/.npmrc
 
       - name: Publish to Github Registry
+        if: false
         id: changesets
         uses: changesets/action@v1.9.0
         with:
